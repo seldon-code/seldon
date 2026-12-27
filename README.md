@@ -50,6 +50,12 @@ seldon /path/to/config -o /path/to/output/dir
 The file `network.txt` contains information about the network. 
 First column is the index of the agent, then the next column is the number of incoming agent connections *including* the agent itself. Subsequent columns are the neighbouring incoming agent indices and weights. In addition, every iteration produces a *double* opinion value for each agent. These are outputted to files named opinions_i.txt.
 
+### C API
+
+`include/seldon_capi.h` gives C callers the DeGroot iteration through `seldon_degroot_settle`.
+The header is installed with the library.
+The call repeats `x <- W x` until the largest change is below `tol` or `max_iter` sweeps are done, and it overwrites `opinions` in place.
+
 ### Running Tests
 
 To run the tests, go into the build directory and run the following: 
